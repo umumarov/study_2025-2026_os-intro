@@ -1,0 +1,257 @@
+﻿
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset='utf-8'>
+        <title>Converted from Markdown</title>
+        <!--[if gte mso 9]>
+        <xml>
+          <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotPromptForConvert/>
+            <w:DoNotShowInsertAsIcon/>
+          </w:WordDocument>
+        </xml>
+        <![endif]-->
+        <style>
+          @page {
+            size: A4;
+            margin: 2.54cm;
+          }
+          body { 
+            font-family: 'Times New Roman', serif; 
+            font-size: 12pt;
+            line-height: 1.5; 
+            margin: 0;
+            padding: 0;
+            color: #000;
+          }
+          h1 { font-size: 18pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h2 { font-size: 16pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h3 { font-size: 14pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          p { margin: 6pt 0; }
+          code { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 2pt;
+            border: 1pt solid #ddd;
+          }
+          pre { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 6pt;
+            border: 1pt solid #ddd;
+            margin: 6pt 0;
+            white-space: pre-wrap;
+          }
+          blockquote { 
+            border-left: 3pt solid #ccc;
+            margin: 6pt 0;
+            padding-left: 12pt;
+            font-style: italic;
+          }
+          table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 6pt 0;
+          }
+          th, td {
+            border: 1pt solid #000;
+            padding: 3pt 6pt;
+            text-align: left;
+          }
+          th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+          }
+          ul, ol {
+            margin: 6pt 0;
+            padding-left: 24pt;
+          }
+          li {
+            margin: 3pt 0;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Лабораторная работа</h1>
+<h2>Продвинутое использование Git</h2>
+<p><strong>Студент:</strong> Умаров Умар 
+<strong>Группа:</strong> НБИбд-02-25<br><strong>Преподаватель:</strong> Велиева Татьяна Рефатовна 
+<strong>Дата:</strong> 2026</p>
+<hr>
+<h1>Цель работы</h1>
+<p>Получение навыков правильной работы с репозиториями Git, а также освоение Gitflow и Conventional Commits.</p>
+<hr>
+<h1>Задание</h1>
+<p>Необходимо:</p>
+<ul>
+<li>создать тестовый Git‑репозиторий</li>
+<li>подключить его к GitHub</li>
+<li>настроить git-flow</li>
+<li>настроить Conventional Commits</li>
+<li>создать ветки feature, release и hotfix</li>
+<li>сформировать CHANGELOG</li>
+<li>опубликовать релиз</li>
+</ul>
+<hr>
+<h1>Теоретические сведения</h1>
+<h2>Gitflow</h2>
+<p>Gitflow — модель ветвления Git, предложенная Винсентом Дриссеном.</p>
+<p>Основные ветки:</p>
+<ul>
+<li><strong>master</strong> — стабильная версия проекта</li>
+<li><strong>develop</strong> — основная ветка разработки</li>
+</ul>
+<p>Дополнительные ветки:</p>
+<ul>
+<li><strong>feature</strong> — разработка новых функций</li>
+<li><strong>release</strong> — подготовка релиза</li>
+<li><strong>hotfix</strong> — срочные исправления</li>
+</ul>
+<p>Схема работы:</p>
+<ol>
+<li>master → develop</li>
+<li>develop → feature</li>
+<li>feature → develop</li>
+<li>develop → release</li>
+<li>release → master + develop</li>
+<li>master → hotfix</li>
+<li>hotfix → master + develop</li>
+</ol>
+<hr>
+<h1>Семантическое версионирование</h1>
+<p>Версия записывается как:</p>
+<p>MAJOR.MINOR.PATCH</p>
+<ul>
+<li>MAJOR — несовместимые изменения</li>
+<li>MINOR — новая функциональность</li>
+<li>PATCH — исправления ошибок</li>
+</ul>
+<p>Пример версии:</p>
+<p>1.2.3</p>
+<hr>
+<h1>Conventional Commits</h1>
+<p>Формат сообщения коммита:</p>
+<p><type>(<scope>): <description></p>
+<p>Примеры:</p>
+<p>feat(auth): add login function<br>fix(api): correct error handling<br>docs: update documentation</p>
+<p>Типы:</p>
+<ul>
+<li>feat — новая функция</li>
+<li>fix — исправление ошибки</li>
+<li>docs — документация</li>
+<li>style — форматирование</li>
+<li>refactor — рефакторинг</li>
+<li>test — тесты</li>
+</ul>
+<hr>
+<h1>Ход работы</h1>
+<h2>Установка git-flow</h2>
+<pre><code class="language-bash">dnf copr enable elegos/gitflow
+dnf install gitflow
+</code></pre>
+<h2>Установка Node.js</h2>
+<pre><code class="language-bash">dnf install nodejs
+dnf install pnpm
+</code></pre>
+<h2>Настройка Node.js</h2>
+<pre><code class="language-bash">pnpm setup
+source ~/.bashrc
+</code></pre>
+<h2>Установка commitizen</h2>
+<pre><code class="language-bash">pnpm add -g commitizen
+</code></pre>
+<h2>Установка standard-changelog</h2>
+<pre><code class="language-bash">pnpm add -g standard-changelog
+</code></pre>
+<hr>
+<h1>Создание репозитория</h1>
+<pre><code class="language-bash">git init
+git add .
+git commit -m &quot;first commit&quot;
+</code></pre>
+<p>Подключение GitHub:</p>
+<pre><code class="language-bash">git remote add origin git@github.com:username/git-extended.git
+git push -u origin master
+</code></pre>
+<hr>
+<h1>Настройка Conventional Commits</h1>
+<p>Инициализация проекта:</p>
+<pre><code class="language-bash">pnpm init
+</code></pre>
+<p>Изменение файла package.json:</p>
+<pre><code class="language-json">{
+&quot;name&quot;: &quot;git-extended&quot;,
+&quot;version&quot;: &quot;1.0.0&quot;,
+&quot;description&quot;: &quot;Git repo for educational purposes&quot;,
+&quot;license&quot;: &quot;CC-BY-4.0&quot;,
+&quot;config&quot;: {
+&quot;commitizen&quot;: {
+&quot;path&quot;: &quot;cz-conventional-changelog&quot;
+}
+}
+}
+</code></pre>
+<p>Коммит:</p>
+<pre><code class="language-bash">git add .
+git cz
+git push
+</code></pre>
+<hr>
+<h1>Настройка git-flow</h1>
+<pre><code class="language-bash">git flow init
+</code></pre>
+<p>Проверка ветки:</p>
+<pre><code class="language-bash">git branch
+</code></pre>
+<p>Отправка веток:</p>
+<pre><code class="language-bash">git push --all
+</code></pre>
+<hr>
+<h1>Создание релиза</h1>
+<pre><code class="language-bash">git flow release start 1.0.0
+standard-changelog --first-release
+git add CHANGELOG.md
+git commit -am &quot;chore(site): add changelog&quot;
+git flow release finish 1.0.0
+</code></pre>
+<p>Отправка:</p>
+<pre><code class="language-bash">git push --all
+git push --tags
+</code></pre>
+<p>Создание релиза GitHub:</p>
+<pre><code class="language-bash">gh release create v1.0.0 -F CHANGELOG.md
+</code></pre>
+<hr>
+<h1>Разработка новой функциональности</h1>
+<pre><code class="language-bash">git flow feature start feature_branch
+</code></pre>
+<p>После завершения:</p>
+<pre><code class="language-bash">git flow feature finish feature_branch
+</code></pre>
+<hr>
+<h1>Новый релиз</h1>
+<pre><code class="language-bash">git flow release start 1.2.3
+standard-changelog
+git add CHANGELOG.md
+git commit -am &quot;chore(site): update changelog&quot;
+git flow release finish 1.2.3
+</code></pre>
+<p>Отправка:</p>
+<pre><code class="language-bash">git push --all
+git push --tags
+</code></pre>
+<hr>
+<h1>Вывод</h1>
+<p>В ходе лабораторной работы были изучены:</p>
+<ul>
+<li>модель ветвления Gitflow</li>
+<li>соглашение Conventional Commits</li>
+<li>семантическое версионирование</li>
+</ul>
+<p>Были получены практические навыки создания веток разработки, релизов и исправлений, а также публикации релизов на GitHub.</p>
+
+      </body>
+      </html>
+    
