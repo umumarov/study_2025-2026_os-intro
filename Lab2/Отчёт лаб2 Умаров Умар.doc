@@ -1,0 +1,165 @@
+﻿
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset='utf-8'>
+        <title>Converted from Markdown</title>
+        <!--[if gte mso 9]>
+        <xml>
+          <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotPromptForConvert/>
+            <w:DoNotShowInsertAsIcon/>
+          </w:WordDocument>
+        </xml>
+        <![endif]-->
+        <style>
+          @page {
+            size: A4;
+            margin: 2.54cm;
+          }
+          body { 
+            font-family: 'Times New Roman', serif; 
+            font-size: 12pt;
+            line-height: 1.5; 
+            margin: 0;
+            padding: 0;
+            color: #000;
+          }
+          h1 { font-size: 18pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h2 { font-size: 16pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h3 { font-size: 14pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          p { margin: 6pt 0; }
+          code { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 2pt;
+            border: 1pt solid #ddd;
+          }
+          pre { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 6pt;
+            border: 1pt solid #ddd;
+            margin: 6pt 0;
+            white-space: pre-wrap;
+          }
+          blockquote { 
+            border-left: 3pt solid #ccc;
+            margin: 6pt 0;
+            padding-left: 12pt;
+            font-style: italic;
+          }
+          table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 6pt 0;
+          }
+          th, td {
+            border: 1pt solid #000;
+            padding: 3pt 6pt;
+            text-align: left;
+          }
+          th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+          }
+          ul, ol {
+            margin: 6pt 0;
+            padding-left: 24pt;
+          }
+          li {
+            margin: 3pt 0;
+          }
+        </style>
+      </head>
+      <body>
+        <hr>
+<h2>title: &quot;Лабораторная работа: Первоначальная настройка Git&quot;
+author: &quot;Умаров Умар&quot;
+date: &quot;2026&quot;</h2>
+<h1>Титульный лист</h1>
+<p><strong>Дисциплина:</strong> Операционные системы<br><strong>Лабораторная работа:</strong> Первоначальная настройка Git<br><strong>Студент:</strong> Умаров Умар<br><strong>Группа:</strong> НБИбд-02-25<br><strong>Преподаватель:</strong> Велиева Татьяна Рефатовна  </p>
+<hr>
+<h1>Цель работы</h1>
+<p>Изучить идеологию и применение систем контроля версий, а также освоить практические навыки работы с системой Git.</p>
+<hr>
+<h1>Задание</h1>
+<ol>
+<li>Установить и настроить Git.</li>
+<li>Создать SSH-ключ для работы с удалённым репозиторием.</li>
+<li>Создать PGP-ключ и настроить подпись коммитов.</li>
+<li>Зарегистрироваться на GitHub и связать его с локальной системой.</li>
+<li>Создать локальный репозиторий и выполнить базовые операции.</li>
+</ol>
+<hr>
+<h1>Используемое программное обеспечение</h1>
+<ul>
+<li>Git</li>
+<li>GitHub CLI (gh)</li>
+<li>GnuPG</li>
+<li>GitHub</li>
+</ul>
+<hr>
+<h1>Ход выполнения работы</h1>
+<h2>Установка Git и gh</h2>
+<pre><code class="language-bash">sudo dnf install -y git gh
+</code></pre>
+<hr>
+<h2>Базовая настройка Git</h2>
+<pre><code class="language-bash">git config --global user.name &quot;Умаров Умар&quot;
+git config --global user.email &quot;umarov@example.com&quot;
+git config --global core.quotepath false
+git config --global init.defaultBranch master
+git config --global core.autocrlf input
+git config --global core.safecrlf warn
+</code></pre>
+<hr>
+<h2>Создание локального репозитория</h2>
+<pre><code class="language-bash">mkdir tutorial
+cd tutorial
+git init
+echo &quot;hello world&quot; &gt; hello.txt
+git add hello.txt
+git commit -am &quot;feat: initial commit&quot;
+</code></pre>
+<hr>
+<h2>Создание SSH-ключа</h2>
+<pre><code class="language-bash">ssh-keygen -t ed25519
+</code></pre>
+<p>Публичный ключ был добавлен в настройки аккаунта GitHub.</p>
+<hr>
+<h2>Создание PGP-ключа</h2>
+<pre><code class="language-bash">gpg --full-generate-key
+</code></pre>
+<p>Экспорт ключа:</p>
+<pre><code class="language-bash">gpg --armor --export &lt;PGP_FINGERPRINT&gt;
+</code></pre>
+<p>Ключ был добавлен в GitHub.</p>
+<hr>
+<h2>Настройка подписи коммитов</h2>
+<pre><code class="language-bash">git config --global user.signingkey &lt;PGP_FINGERPRINT&gt;
+git config --global commit.gpgsign true
+git config --global gpg.program $(which gpg2)
+</code></pre>
+<hr>
+<h2>Авторизация в GitHub через gh</h2>
+<pre><code class="language-bash">gh auth login
+</code></pre>
+<hr>
+<h1>Выводы</h1>
+<p>В ходе лабораторной работы была выполнена первоначальная настройка системы контроля версий Git, изучены основные команды и принципы работы, а также настроены безопасные механизмы аутентификации и подписи коммитов.</p>
+<hr>
+<h1>Контрольные вопросы</h1>
+<h2>Что такое системы контроля версий?</h2>
+<p>Системы контроля версий — это программные средства, предназначенные для хранения истории изменений файлов, совместной работы над проектами и управления версиями.</p>
+<h2>Чем отличаются централизованные и распределённые VCS?</h2>
+<p>Централизованные VCS используют единый сервер (CVS, SVN), а распределённые (Git, Mercurial) позволяют каждому пользователю иметь полную копию репозитория.</p>
+<h2>Что такое ветви?</h2>
+<p>Ветви позволяют вести параллельную разработку, не затрагивая основную стабильную версию проекта.</p>
+<h2>Как игнорировать файлы в Git?</h2>
+<p>Для игнорирования файлов используется файл <code>.gitignore</code>.</p>
+
+      </body>
+      </html>
+    
